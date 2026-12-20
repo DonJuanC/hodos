@@ -91,6 +91,24 @@
     }
     .path .step { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
     .path .here { fill: var(--accent); opacity: 0; animation: arrive .6s ease 3.2s forwards; }
+    .path text {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      fill: var(--muted);
+    }
+    .path .to { fill: var(--accent); opacity: 0; transition: opacity .6s ease; }
+    .path .to.on { opacity: 1; }
+    .route { text-align: right; line-height: 1.7; }
+    .route .you { color: var(--accent); }
+    .route [hidden] { display: none !important; }
+    @media (max-width: 640px) {
+      footer { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+      .route { text-align: left; }
+      .route > span { display: block; }
+      .path text { font-size: 20px; }
+    }
     @keyframes walk { to { stroke-dashoffset: 0; } }
     @keyframes arrive { to { opacity: 1; } }
     h1 {
@@ -141,6 +159,8 @@
       <circle class="step" cx="230" cy="22" r="4"/>
       <circle class="step" cx="450" cy="46" r="4"/>
       <circle class="here" cx="592" cy="20" r="6"/>
+      <text x="8" y="80">Cali</text>
+      <text class="to" x="592" y="2" text-anchor="end"></text>
     </svg>
 
     <h1>Hodos
@@ -156,7 +176,10 @@
 
   <footer>
     <a href="mailto:hola@hodos.cc">hola@hodos.cc</a>
-    <span>Cali · 3.45° N</span>
+    <span class="route">
+      <span>Cali · 3.45° N</span>
+      <span class="you" hidden></span>
+    </span>
   </footer>
 
   <script>
@@ -170,6 +193,74 @@
         root.lang = root.lang === "es" ? "en" : "es";
         try { localStorage.setItem("lang", root.lang); } catch (e) {}
       });
+    })();
+
+    (function () {
+      var CALI = { lat: 3.4516, lon: -76.532 };
+      var root = document.documentElement;
+      var out = document.querySelector(".route .you");
+      var label = document.querySelector(".path .to");
+
+      function km(a, b) {
+        var r = Math.PI / 180, R = 6371;
+        var dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+        var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return Math.round(2 * R * Math.asin(Math.sqrt(x)));
+      }
+      function latText(lat) {
+        return Math.abs(lat).toFixed(2) + "° " + (lat >= 0 ? "N" : "S");
+      }
+      function tzCity() {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+          var city = tz.split("/").pop();
+          return city ? city.replace(/_/g, " ") : null;
+        } catch (e) { return null; }
+      }
+      function localTime() {
+        try {
+          return new Intl.DateTimeFormat(root.lang, { hour: "2-digit", minute: "2-digit" }).format(new Date());
+        } catch (e) { return null; }
+      }
+
+      var data = null;
+
+      function render() {
+        if (!data) return;
+        var es = root.lang === "es";
+        var text, short;
+        if (data.lat !== null && data.lon !== null && data.city) {
+          var d = km(CALI, data);
+          if (d < 25) {
+            text = es ? "→ tú también · el camino empieza aquí" : "→ you too · the path starts here";
+            short = es ? "aquí" : "here";
+          } else {
+            text = "→ " + (es ? "tú, cerca de " : "you, near ") + data.city + " · " + latText(data.lat) +
+              " · " + d.toLocaleString(es ? "es-CO" : "en-US") + "\u00a0km";
+            short = data.city;
+          }
+        } else {
+          var city = tzCity(), time = localTime();
+          if (!city) return;
+          text = "→ " + (es ? "tú, en " : "you, in ") + city + (time ? " · " + time : "");
+          short = city;
+        }
+        out.textContent = text;
+        out.hidden = false;
+        label.textContent = short;
+        label.classList.add("on");
+      }
+
+      fetch("/api/geo", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (geo) {
+          data = { city: geo.city || null, lat: geo.lat ?? null, lon: geo.lon ?? null };
+          render();
+        });
+
+      document.querySelector("button.lang").addEventListener("click", render);
     })();
   </script>
 </body>
