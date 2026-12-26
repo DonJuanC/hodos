@@ -6,5 +6,4 @@
   </style>
   <rect width="32" height="32" rx="7"/>
   <path d="M6 23 C 12 23, 12 10, 18 11 S 24 18, 27 9" fill="none" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="27" cy="9" r="2.6"/>
-</svg>
+  <circle cx="27" cy="9" r="2.6"/></svg>

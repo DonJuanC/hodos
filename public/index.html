@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hodos · ὁδός</title>
-  <meta name="description" content="Hodos: ingeniería de procesos y software, trazada paso a paso. Desde Cali, Colombia.">
+  <meta name="description" content="Hodos: ingeniería de procesos y software para tu empresa. Una primera solución funcionando en 2 semanas. Desde Cali, Colombia.">
   <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Hodos · ὁδός">
-  <meta property="og:description" content="Ingeniería de procesos y software, trazada paso a paso.">
+  <meta property="og:description" content="Una primera solución funcionando en 2 semanas.">
   <meta property="og:url" content="https://hodos.cc">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://hodos.cc">
@@ -141,6 +141,30 @@
       .path .walked { animation: none; stroke-dashoffset: 0; }
       .path .here { animation: none; opacity: 1; }
     }
+  
+    main { padding: 2rem 0; }
+    h1 { font-size: clamp(3.25rem, 9vw, 5.5rem); }
+    .lead { margin-top: 1.5rem; max-width: none; }
+    .sub { margin-top: 0.4rem; color: var(--muted); font-size: 1.05rem; }
+    .journey { margin-top: 2.25rem; }
+    .path { margin-bottom: 1.25rem; }
+    .journey ol { list-style: none; padding: 0; display: grid; grid-template-columns: 37fr 37fr 26fr; }
+    .journey li { padding-right: 1.25rem; line-height: 1.45; }
+    h2 { font-size: 1.3rem; font-weight: 400; }
+    .journey li h2 { margin-bottom: 0.4rem; }
+    .journey li p:last-child { color: var(--muted); }
+    .offer { margin-top: 1.75rem; border: 1px solid var(--accent); padding: 1.25rem; }
+    .offer h2 { line-height: 1.3; text-wrap: balance; }
+    .offer ol { list-style: none; padding: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; line-height: 1.4; }
+    .offer b { display: block; font-weight: 400; font-size: 1.5rem; color: var(--accent); }
+    .terms { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .close { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.25rem; line-height: 1.5; }
+    .cta { margin-top: 0.75rem; font-size: 1.3rem; }
+    @media (max-width: 640px) {
+      .journey ol { grid-template-columns: 1fr; gap: 1.25rem; }
+      .journey li { border-left: 2px solid var(--accent); padding-left: 1rem; }
+      .offer ol { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -152,7 +176,25 @@
   </header>
 
   <main>
-    <svg class="path" viewBox="0 0 600 80" aria-hidden="true">
+    <h1>Hodos
+      <span class="greek"><b>ὁδός</b> · <span data-es>el camino, el método</span><span data-en>the path, the method</span></span>
+    </h1>
+
+    <p class="lead"><span data-es>Lo que tu empresa todavía hace a mano se puede resolver pronto.</span><span data-en>What your company still does by hand can be solved soon.</span></p>
+    <p class="sub"><span data-es>Hodos revisa primero cómo se trabaja y después decide si hace falta programar algo.</span><span data-en>Hodos first reviews how the work is done, then decides whether anything needs to be coded.</span></p>
+
+    <section class="offer">
+      <h2><span data-es>Entrega rápida: una primera solución funcionando en 2 semanas.</span><span data-en>Fast delivery: a first solution working in 2 weeks.</span></h2>
+      <ol>
+        <li><b><span data-es>48 horas</span><span data-en>48 hours</span></b> <span data-es>Propuesta con qué se hace y cuánto cuesta.</span><span data-en>A proposal with what gets done and what it costs.</span></li>
+        <li><b><span data-es>2 semanas</span><span data-en>2 weeks</span></b> <span data-es>Lo que más tiempo quita ya está en uso.</span><span data-en>The biggest time sink is already in use.</span></li>
+        <li><b><span data-es>Después</span><span data-en>After</span></b> <span data-es>El resto llega por partes.</span><span data-en>The rest arrives in parts.</span></li>
+      </ol>
+      <p class="terms"><span data-es>Un problema a la vez. Las 48 horas cuentan desde la primera conversación; las 2 semanas, desde que se entregan accesos y ejemplos reales.</span><span data-en>One problem at a time. The 48 hours start at the first conversation; the 2 weeks, once access and real examples are provided.</span></p>
+    </section>
+
+    <section class="journey">
+      <svg class="path" viewBox="0 0 600 80" aria-hidden="true">
       <path class="trail" d="M8 60 C 110 60, 130 18, 230 22 S 360 66, 450 46 S 560 16, 592 20"/>
       <path class="walked" pathLength="1000" d="M8 60 C 110 60, 130 18, 230 22 S 360 66, 450 46 S 560 16, 592 20"/>
       <circle class="step" cx="8" cy="60" r="4"/>
@@ -162,16 +204,16 @@
       <text x="8" y="80">Cali</text>
       <text class="to" x="592" y="2" text-anchor="end"></text>
     </svg>
+      <ol>
+        <li><h2><span data-es>Se mira el trabajo de cerca</span><span data-en>The work is seen up close</span></h2><p><span data-es>Qué se hace, cuánto se demora y dónde toca repetir o corregir.</span><span data-en>What gets done, how long it takes and where it has to be redone.</span></p></li>
+        <li><h2><span data-es>Se propone rápido</span><span data-en>A fast proposal</span></h2><p><span data-es>Un programa que ya existe, conectar dos que tienes o construirlo. Antes de empezar quedan claros el precio y la primera entrega.</span><span data-en>An existing tool, connecting two you have, or building it. Price and first delivery are clear before starting.</span></p></li>
+        <li><h2><span data-es>El acompañamiento sigue</span><span data-en>Support continues</span></h2><p><span data-es>Si algo falla o cambia la forma de trabajar, se ajusta por una mensualidad.</span><span data-en>If something fails or the way of working changes, it is adjusted for a monthly fee.</span></p></li>
+      </ol>
+    </section>
 
-    <h1>Hodos
-      <span class="greek"><b>ὁδός</b> · <span data-es>el camino, el método</span><span data-en>the path, the method</span></span>
-    </h1>
-
-    <p class="lead">
-      <span data-es>Ingeniería de procesos y software, trazada paso a paso, para que quien la recorra llegue.</span>
-      <span data-en>Process and software engineering, laid out step by step, so whoever walks it gets there.</span>
-    </p>
-
+    <div class="close">
+      <p class="cta"><span data-es>¿Qué le quita tiempo a tu equipo?</span><span data-en>What is taking up your team’s time?</span> <a href="mailto:hola@hodos.cc">hola@hodos.cc</a></p>
+    </div>
   </main>
 
   <footer>
